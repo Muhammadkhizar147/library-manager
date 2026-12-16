@@ -62,6 +62,34 @@ void displayBooks() {
     }
 }
 
+
+// Function to search a book by ID
+void searchBook() {
+    int searchId;
+
+    cout << "\nEnter Book ID to search: ";
+    cin >> searchId;
+
+    for (const Book& b : books) {
+        if (b.id == searchId) {
+
+            cout << "\nBook Found!\n";
+            cout << "Book ID: " << b.id << endl;
+            cout << "Title: " << b.title << endl;
+            cout << "Author: " << b.author << endl;
+
+            cout << "Availability: "
+                 << (b.available ? "Available" : "Issued")
+                 << endl;
+
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+
 int main() {
 
     int choice;
@@ -73,7 +101,8 @@ int main() {
 
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
-        cout << "3. Exit\n";
+        cout << "3. Search Book by ID\n";
+        cout << "4. Exit\n";
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -88,6 +117,10 @@ int main() {
                 break;
 
             case 3:
+                searchBook();
+                break;
+
+            case 4:
                 cout << "Exiting Library Manager...\n";
                 break;
 
@@ -95,7 +128,7 @@ int main() {
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 3);
+    } while (choice != 4);
 
     return 0;
 }
