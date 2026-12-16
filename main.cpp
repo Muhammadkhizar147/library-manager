@@ -62,6 +62,32 @@ void displayBooks() {
     }
 }
 
+// Function to issue a book
+void issueBook() {
+    int searchId;
+
+    cout << "\nEnter Book ID to issue: ";
+    cin >> searchId;
+
+    for (Book& b : books) {
+        if (b.id == searchId) {
+
+            if (!b.available) {
+                cout << "\nThis book is already issued!\n";
+                return;
+            }
+
+            b.available = false;
+
+            cout << "\nBook issued successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+
 int main() {
 
     int choice;
