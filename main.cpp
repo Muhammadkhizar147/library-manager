@@ -120,12 +120,14 @@ int main() {
 
     do {
         cout << "\n================================\n";
-        cout << "       LIBRARY MANAGER\n";
+        cout << "       LIBRARY MANAGER - ISSUE SYSTEM\n";
         cout << "================================\n";
 
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
-        cout << "3. Exit\n";
+        cout << "3. Issue Book\n";
+        cout << "4. Return Book\n";
+        cout << "5. Exit\n";
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -140,6 +142,14 @@ int main() {
                 break;
 
             case 3:
+                issueBook();
+                break;
+            
+            case 4:
+                returnBook();
+                break;
+                
+            case 5:
                 cout << "Exiting Library Manager...\n";
                 break;
 
@@ -147,7 +157,7 @@ int main() {
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 3);
+    } while (choice != 5);
 
     return 0;
 }
