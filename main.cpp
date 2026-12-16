@@ -20,6 +20,11 @@ void addBook() {
     cout << "\nEnter Book ID: ";
     cin >> b.id;
 
+    if (b.id <= 0) {
+    cout << "Invalid Book ID! ID must be greater than zero.\n";
+    return;
+}
+
     // Check duplicate IDs
     for (const Book& book : books) {
         if (book.id == b.id) {
