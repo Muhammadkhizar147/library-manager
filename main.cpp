@@ -101,7 +101,8 @@ int main() {
 
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
-        cout << "3. Exit\n";
+        cout << "3. Search Book by ID\n";
+        cout << "4. Exit\n";
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -116,6 +117,10 @@ int main() {
                 break;
 
             case 3:
+                searchBook();
+                break;
+
+            case 4:
                 cout << "Exiting Library Manager...\n";
                 break;
 
@@ -123,7 +128,7 @@ int main() {
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 3);
+    } while (choice != 4);
 
     return 0;
 }
