@@ -62,6 +62,34 @@ void displayBooks() {
     }
 }
 
+
+// Function to search a book by ID
+void searchBook() {
+    int searchId;
+
+    cout << "\nEnter Book ID to search: ";
+    cin >> searchId;
+
+    for (const Book& b : books) {
+        if (b.id == searchId) {
+
+            cout << "\nBook Found!\n";
+            cout << "Book ID: " << b.id << endl;
+            cout << "Title: " << b.title << endl;
+            cout << "Author: " << b.author << endl;
+
+            cout << "Availability: "
+                 << (b.available ? "Available" : "Issued")
+                 << endl;
+
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+
 int main() {
 
     int choice;
