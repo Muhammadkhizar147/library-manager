@@ -88,6 +88,32 @@ void issueBook() {
 }
 
 
+// Function to return a book
+void returnBook() {
+    int searchId;
+
+    cout << "\nEnter Book ID to return: ";
+    cin >> searchId;
+
+    for (Book& b : books) {
+        if (b.id == searchId) {
+
+            if (b.available) {
+                cout << "\nThis book is already available!\n";
+                return;
+            }
+
+            b.available = true;
+
+            cout << "\nBook returned successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+
 int main() {
 
     int choice;
