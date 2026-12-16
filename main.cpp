@@ -81,7 +81,53 @@ void searchBook() {
             cout << "Availability: "
                  << (b.available ? "Available" : "Issued")
                  << endl;
+        }
+    }
+}                
+// Function to issue a book
+void issueBook() {
+    int searchId;
 
+    cout << "\nEnter Book ID to issue: ";
+    cin >> searchId;
+
+    for (Book& b : books) {
+        if (b.id == searchId) {
+
+            if (!b.available) {
+                cout << "\nThis book is already issued!\n";
+                return;
+            }
+
+            b.available = false;
+
+            cout << "\nBook issued successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+
+// Function to return a book
+void returnBook() {
+    int searchId;
+
+    cout << "\nEnter Book ID to return: ";
+    cin >> searchId;
+
+    for (Book& b : books) {
+        if (b.id == searchId) {
+
+            if (b.available) {
+                cout << "\nThis book is already available!\n";
+                return;
+            }
+
+            b.available = true;
+
+            cout << "\nBook returned successfully!\n";
             return;
         }
     }
@@ -96,13 +142,15 @@ int main() {
 
     do {
         cout << "\n================================\n";
-        cout << "       LIBRARY MANAGER - SEARCH SYSTEM\n";
+        cout << "       LIBRARY MANAGER\n";
         cout << "================================\n";
 
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
-        cout << "3. Search Book by ID\n";
-        cout << "4. Exit\n";
+        cout << "3. Search Book\n";
+        cout << "4. Issue Book\n";
+        cout << "5. Return Book\n";
+        cout << "6. Exit\n";
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -121,6 +169,14 @@ int main() {
                 break;
 
             case 4:
+                issueBook();
+                break;
+            
+            case 5:
+                returnBook();
+                break;
+                
+            case 6:
                 cout << "Exiting Library Manager...\n";
                 break;
 
@@ -128,7 +184,8 @@ int main() {
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 4);
+    } while (choice != 6);
+
 
     return 0;
 }
