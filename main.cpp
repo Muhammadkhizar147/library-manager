@@ -68,7 +68,7 @@ int main() {
 
     do {
         cout << "\n================================\n";
-        cout << "       LIBRARY MANAGER\n";
+        cout << "       LIBRARY MANAGER - SEARCH SYSTEM\n";
         cout << "================================\n";
 
         cout << "1. Add Book\n";
